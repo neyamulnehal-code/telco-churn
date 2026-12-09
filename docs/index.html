@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telco churn: who to call first</title>
+  <meta name="description" content="Telco customer churn analysis with SQL, Python and scikit-learn: who leaves, what it costs, and who the retention team should call first.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <div class="brand" id="brand">Data analysis project</div>
+      <nav class="links" id="links" aria-label="Project links"></nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="err" class="err" hidden></div>
+
+    <section class="split hero">
+      <div class="rail">
+        <h1 id="hero-title">Telco customer churn</h1>
+        <p class="lead" id="hero-text">Loading the results.</p>
+        <p class="small" id="hero-data">Telco customer churn, IBM sample of fictional customers (Kaggle).</p>
+      </div>
+      <div class="main">
+        <h2 class="h-sm">Call list, highest risk first</h2>
+        <div class="scroll">
+          <table class="t compact">
+            <thead><tr>
+              <th scope="col" style="width:14%">Customer</th>
+              <th scope="col" style="width:22%">Contract</th>
+              <th scope="col" style="width:16%">Internet</th>
+              <th scope="col" class="r" style="width:12%">Tenure</th>
+              <th scope="col" class="r" style="width:14%">Monthly</th>
+              <th scope="col" style="width:22%">Churn risk</th>
+            </tr></thead>
+            <tbody id="calllist"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="split rule">
+      <div class="rail">
+        <h2>What separates leavers from stayers</h2>
+        <p id="sep-text"></p>
+      </div>
+      <div class="main stack">
+        <div>
+          <div class="lab">Churn rate by contract <span>(% of customers who left)</span></div>
+          <div id="bars-contract"></div>
+        </div>
+        <div>
+          <div class="lab">Churn rate by tenure <span>(% of customers who left)</span></div>
+          <div id="bars-tenure"></div>
+        </div>
+        <div class="small" id="bars-note"></div>
+      </div>
+    </section>
+
+    <section class="split rule">
+      <div class="rail">
+        <h2>Where the lost revenue sits</h2>
+        <p id="rev-text"></p>
+      </div>
+      <div class="main">
+        <div class="lab">Segments ranked by monthly revenue lost</div>
+        <div class="scroll">
+          <table class="t">
+            <thead><tr>
+              <th scope="col" style="width:20%">Contract</th>
+              <th scope="col" style="width:14%">Internet</th>
+              <th scope="col" style="width:17%">Tenure</th>
+              <th scope="col" class="r" style="width:11%">Customers</th>
+              <th scope="col" class="r" style="width:10%">Churn %</th>
+              <th scope="col" style="width:28%;padding-left:16px">Monthly lost</th>
+            </tr></thead>
+            <tbody id="segments"></tbody>
+          </table>
+        </div>
+        <div class="small">Churn above 40% is in bold.</div>
+      </div>
+    </section>
+
+    <section class="split rule">
+      <div class="rail">
+        <h2>How well the model ranks risk</h2>
+        <p id="model-text"></p>
+        <p class="small">Scores are cross-validated: no customer was scored by a model that had seen them.</p>
+      </div>
+      <div class="main">
+        <div class="lab">Customers by predicted churn risk</div>
+        <div class="strip" id="risk-strip" role="img" aria-label="Share of customers in each risk band"></div>
+        <div class="legend" id="risk-legend"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="next">
+    <div class="wrap split">
+      <div class="rail"><h2>What to do next</h2></div>
+      <div class="main">
+        <p class="big" id="rec-text"></p>
+        <p class="limit" id="limit-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="split last">
+      <div class="rail">
+        <h2>Score one customer</h2>
+        <p>A FastAPI service returns a churn probability for a single customer. Fields not listed here are set to a typical value.</p>
+      </div>
+      <div class="main" id="scorer"></div>
+    </section>
+    <footer class="foot">Built with plain HTML, CSS and JavaScript. Every chart is drawn in the browser from the CSV files the notebook writes.</footer>
+  </div>
+
+  <script src="vendor/papaparse.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

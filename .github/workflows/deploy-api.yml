@@ -1,0 +1,29 @@
+# Pushes the api/ folder to a Hugging Face Docker Space every time api/ changes on main.
+# Setup: in this GitHub repo add a secret HF_TOKEN (a Hugging Face token with write access),
+# then edit HF_USER and HF_SPACE below.
+name: Deploy API to Hugging Face
+on:
+  push:
+    branches: [main]
+    paths: ["api/**"]
+  workflow_dispatch:
+env:
+  HF_USER: YOUR_HF_USERNAME
+  HF_SPACE: YOUR_SPACE_NAME
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push api/ to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -f api/main.py || { echo "api/main.py missing: copy notebook 1's api folder first"; exit 1; }
+          cd api
+          git init -b main
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git add -A
+          git commit -m "Deploy from GitHub"
+          git push --force "https://${HF_USER}:${HF_TOKEN}@huggingface.co/spaces/${HF_USER}/${HF_SPACE}" main

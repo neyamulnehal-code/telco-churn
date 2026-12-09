@@ -1,0 +1,1 @@
+Copy the whole api/ folder that the notebook writes into this folder (model, main.py, Dockerfile, requirements.txt, README.md). Replace this file.

@@ -1,0 +1,6 @@
+Copy these files from the notebook output into this folder:
+site_churn_by_contract.csv
+site_churn_by_tenure.csv
+site_churn_customers.csv
+site_top_segments.csv
+findings_1.txt
