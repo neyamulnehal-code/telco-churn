@@ -1,0 +1,7 @@
+1. 26.5% of 7,043 customers churned, which is 139,131 of 456,117 in monthly charges.
+2. Month-to-month customers churn at 42.7% versus 2.8% on Two year contracts.
+3. Churn is 52.9% for customers with 0-6 months of tenure and 9.5% for those with 49+ months.
+4. Largest revenue loss: Month-to-month / Fiber optic / 0-6 months (619 customers, 74.2% churn, 37,150 monthly).
+5. Logistic regression model: ROC-AUC 0.845. Top 20% highest-risk customers cover 51% of churners.
+Recommendation: start retention offers with the highest-risk band in the segment from point 4, and test one contract-upgrade offer against a control group before rolling out.
+Limit: the dataset is a fictional IBM sample, so treat the numbers as a worked example, not as real telecom results.

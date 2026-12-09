@@ -132,7 +132,7 @@
     }
     $("rev-text").textContent = [numbered[0], numbered[3]].filter(Boolean).join(" ");
     $("model-text").textContent = numbered[4] || "";
-    var rec = tagged("Recommendation:");
+    var rec = tagged("Recommendation:").replace("the segment from point 4", "the largest-loss segment");
     $("rec-text").textContent = rec ? rec.charAt(0).toUpperCase() + rec.slice(1) : "";
     $("limit-text").textContent = tagged("Limit:") ? "Limit: " + tagged("Limit:") : "";
     if (!rec) $("rec-text").textContent = "See the notebook for the recommendation.";

@@ -34,7 +34,7 @@ h2{margin:0;font-size:26px;line-height:1.15;font-weight:700}
 .t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
 .t .r{text-align:right}
 .t td{white-space:nowrap}
-.t th[scope=row]{font-weight:700}
+.t th[scope=row]{font-weight:700;white-space:nowrap}
 .t td.hot{font-weight:700;color:var(--hot-text)}
 .cell{display:flex;align-items:center;gap:10px}
 .cell .tr{flex:1;height:8px;background:var(--track)}

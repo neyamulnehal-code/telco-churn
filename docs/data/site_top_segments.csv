@@ -1,0 +1,9 @@
+Contract,InternetService,tenure_band,customers,churn_pct,monthly_revenue_lost
+Month-to-month,Fiber optic,1) 0-6 months,619,74.2,37150.0
+Month-to-month,Fiber optic,4) 25-48 months,521,43.4,20762.0
+Month-to-month,Fiber optic,3) 13-24 months,425,50.6,19047.0
+Month-to-month,Fiber optic,2) 7-12 months,297,62.0,16028.0
+Month-to-month,DSL,1) 0-6 months,495,49.5,11000.0
+Month-to-month,Fiber optic,5) 49+ months,266,29.3,7495.0
+One year,Fiber optic,5) 49+ months,355,18.9,6926.0
+One year,Fiber optic,4) 25-48 months,154,20.1,3039.0
