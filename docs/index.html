@@ -14,12 +14,22 @@
   <header class="bar">
     <div class="wrap bar-in">
       <div class="brand" id="brand">Data analysis project</div>
-      <nav class="links" id="links" aria-label="Project links"></nav>
+      <div class="bar-r"><nav class="links" id="links" aria-label="Project links"></nav>
+        <div class="sws" role="group" aria-label="Accent color" id="sws"></div></div>
     </div>
   </header>
 
   <div class="wrap">
     <div id="err" class="err" hidden></div>
+
+    <section class="filters" aria-label="Filters">
+      <label class="fld">Contract<select id="f-contract"></select></label>
+      <label class="fld">Internet service<select id="f-internet"></select></label>
+      <label class="fld">Payment method<select id="f-payment"></select></label>
+      <label class="fld rng"><span>Flag customers with a churn risk of <output id="o-thr">50%</output> or more</span><input type="range" id="f-thr" min="10" max="90" step="5" value="50"></label>
+      <button class="ghost" id="f-reset" type="button">Reset filters</button>
+      <div class="sum" id="summary" aria-live="polite"></div>
+    </section>
 
     <section class="split hero">
       <div class="rail">
@@ -28,7 +38,21 @@
         <p class="small" id="hero-data">Telco customer churn, IBM sample of fictional customers (Kaggle).</p>
       </div>
       <div class="main">
-        <h2 class="h-sm">Call list, highest risk first</h2>
+        <h2 class="h-sm">Call list</h2>
+        <div class="ctl">
+          <label class="fld">Sort by<select id="c-sort">
+            <option value="risk">Highest risk</option>
+            <option value="charge">Highest monthly charge</option>
+            <option value="loss">Largest expected loss</option>
+          </select></label>
+          <label class="fld">Show<select id="c-size">
+            <option value="8">8 customers</option>
+            <option value="15">15 customers</option>
+            <option value="25">25 customers</option>
+            <option value="50">50 customers</option>
+          </select></label>
+          <button class="go sm" id="c-dl" type="button">Download list as CSV</button>
+        </div>
         <div class="scroll">
           <table class="t compact">
             <thead><tr>
@@ -42,6 +66,8 @@
             <tbody id="calllist"></tbody>
           </table>
         </div>
+        <p class="small" id="call-empty" hidden></p>
+        <p class="small" id="call-note"></p>
       </div>
     </section>
 
@@ -52,12 +78,16 @@
       </div>
       <div class="main stack">
         <div>
-          <div class="lab">Churn rate by contract <span>(% of customers who left)</span></div>
-          <div id="bars-contract"></div>
-        </div>
-        <div>
-          <div class="lab">Churn rate by tenure <span>(% of customers who left)</span></div>
-          <div id="bars-tenure"></div>
+          <div class="ctl">
+            <label class="fld">Group churn rate by<select id="g-by">
+              <option value="Contract">Contract</option>
+              <option value="tenure_band">Tenure</option>
+              <option value="InternetService">Internet service</option>
+              <option value="PaymentMethod">Payment method</option>
+            </select></label>
+          </div>
+          <div class="lab" id="g-title">Churn rate by contract <span>(% of customers who left)</span></div>
+          <div id="bars-group"></div>
         </div>
         <div class="small" id="bars-note"></div>
       </div>
@@ -97,6 +127,10 @@
         <div class="lab">Customers by predicted churn risk</div>
         <div class="strip" id="risk-strip" role="img" aria-label="Share of customers in each risk band"></div>
         <div class="legend" id="risk-legend"></div>
+        <div class="cap">
+          <label class="fld rng"><span>If the team can call <output id="o-cap">300</output> customers</span><input type="range" id="f-cap" min="10" max="1000" step="10" value="300"></label>
+          <p id="cap-text"></p>
+        </div>
       </div>
     </section>
   </div>

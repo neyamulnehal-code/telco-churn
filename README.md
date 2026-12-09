@@ -7,6 +7,15 @@ docs/       the website (GitHub Pages serves this folder)
 notebook/   the Kaggle notebook
 ```
 
+## What the page can do
+- Filter by contract, internet service and payment method, and set the churn-risk threshold. The headline count, summary line, call list, bars and risk split all update.
+- Sort the call list by risk, monthly charge or expected loss, choose how many rows to show, and download the whole flagged list as CSV.
+- Group the churn-rate bars by contract, tenure, internet service or payment method.
+- Set how many customers the team can call and see how many real churners that list reaches, against a random list of the same size.
+- Pick an accent color (the choice is remembered in the visitor's browser).
+
+All of this runs in the visitor's browser from `docs/data/site_churn_customers.csv`. No server is needed.
+
 ## 1. Run the notebook on Kaggle
 - Import `notebook/01_telco_churn_sql_risk.ipynb`.
 - Add the dataset with *Add Input*: Kaggle `blastchar/telco-customer-churn` (search "Telco Customer Churn").
